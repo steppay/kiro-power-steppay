@@ -32,6 +32,11 @@ Then ask what they want to build and guide them through product/price plan setup
 
 All API requests require a `Secret-Token` header. The Secret-Token is automatically generated when you sign up on the StepPay portal.
 
+**How to obtain your Secret-Token and Payment-Key:**
+1. Go to https://portal.steppay.kr
+2. Navigate to **Settings → Authentication Key Management** (설정 → 인증키 관리)
+3. Copy the `Secret-Token` (available immediately) and `Payment-Key` (available after PG setup is complete)
+
 ```
 Base URL: https://api.steppay.kr/api/v1
 Headers:
@@ -260,6 +265,20 @@ If `jq` is not available, fetch the specific API reference page from the documen
 2. Find the relevant API reference URL (e.g., `고객-api/고객-생성.md` for customer creation)
 3. Fetch that page to get the complete request/response schema
 
+## Tips
+
+1. **Surface clear error messages**: Handle API errors gracefully and display meaningful error messages to end users rather than exposing raw API responses.
+2. **Deduplicate webhook deliveries**: Use the idempotency key provided in webhook payloads to detect and ignore duplicate deliveries. Always check whether an event has already been processed before executing business logic.
+3. **Keep secrets out of version control**: Never commit `Secret-Token` or `Payment-Key` to your repository. Use environment variables or a secrets manager instead.
+4. **Consult openapi.json for unclear API specs**: When a field, endpoint, or request/response schema is ambiguous, query `steering/openapi.json` with `jq` for the authoritative definition.
+5. **Usage-based pricing policies**:
+   - **Usage (metered)**
+     - **Prepaid**: The customer purchases a usage quota upfront. Usage can be incremented or decremented within that quota (via usage records). On renewal, the quota carries over but the consumed usage resets to zero.
+     - **Postpaid**: No quota limit by default (unlimited unless explicitly configured). Usage is billed at each renewal cycle based on recorded consumption. Usage records reset on renewal.
+   - **Per-seat (account count)**
+     - Regardless of prepaid or postpaid, the customer is charged based on the number of active seats (via usage records). The only difference is timing: prepaid charges before the billing period, postpaid charges after.
+6. **Ask the user when requirements are unclear**: If a requirement is ambiguous or under-specified, ask the user for clarification rather than making assumptions.
+
 ## Official Documentation
 
 - [Guide Documentation](https://docs.steppay.kr/docs) — Full integration walkthrough
@@ -268,3 +287,9 @@ If `jq` is not available, fetch the specific API reference page from the documen
 - [Full Document Index](https://docs.steppay.kr/llms.txt) — Complete document listing for LLMs
 
 Use the portal's PG integration management test mode first during testing. Complete billing payment contracts with your PG provider before going live.
+
+## License and support
+
+This power integrates with StepPay (Apache-2.0).
+- [Privacy Policy](https://steppay.kr/privacy-policy)
+- [Support](contact@steppay.kr)
