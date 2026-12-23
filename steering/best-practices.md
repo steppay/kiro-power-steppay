@@ -61,7 +61,7 @@ Always receive webhook payloads as raw strings. If your framework auto-parses th
 - Never include Secret-Token in frontend code. Use it only on the backend.
 - Always verify payment completion on the backend. Never trust frontend callbacks alone.
 - Verify webhook signatures to block forged requests. The webhook verification key is a separate credential from Secret-Token — find it at Portal > Settings > Payment Settings > Webhook Settings.
-- The refund API (`/api/internal/payment/cancel`) uses a header named `Secret-Key`, but the value is the same Secret-Token. This is a naming inconsistency in the API.
+- The refund API is `POST /api/payment/cancel` with the `Secret-Token` header. Like billing payment, it uses `/api/payment/`, not `/api/v1/`.
 - Always use test mode for PG integration testing. Complete billing payment contracts with your PG provider before going live.
 
 ### Secret-Token Management

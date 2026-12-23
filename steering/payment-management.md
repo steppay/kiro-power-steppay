@@ -169,11 +169,11 @@ Header: Secret-Token: {your-secret-token}
 
 ### Refund Processing
 
-Note: the refund endpoint uses a different path prefix (`/api/internal/`) and a different header name (`Secret-Key` instead of `Secret-Token`), but the value is the same Secret-Token. This is a naming inconsistency in the API — use your Secret-Token as the value.
+Note: like billing payment, this endpoint uses `/api/payment/`, not `/api/v1/`.
 
 ```
-POST https://api.steppay.kr/api/internal/payment/cancel
-Header: Secret-Key: {your-secret-token}
+POST https://api.steppay.kr/api/payment/cancel
+Header: Secret-Token: {your-secret-token}
 Body: { "idKey": "...", "requestPrice": 9900 }
 ```
 
